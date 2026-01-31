@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Air Quality Safety Classifier</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #eef2f7;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      background: white;
+      padding: 25px;
+      width: 350px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    label {
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    input {
+      width: 100%;
+      padding: 8px;
+      margin: 6px 0 12px 0;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+
+    #result {
+      margin-top: 15px;
+      text-align: center;
+      font-size: 18px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h2>Air Quality Safety Classifier</h2>
+
+    <label>CO₂ (ppm)</label>
+    <input type="number" id="co2" placeholder="Enter CO₂ level">
+
+    <label>PM2.5 (µg/m³)</label>
+    <input type="number" id="pm25" placeholder="Enter PM2.5 level">
+
+    <button onclick="checkAirQuality()">Check Air Quality</button>
+
+    <div id="result"></div>
+  </div>
+
+  <script>
+    function checkAirQuality() {
+      const co2 = Number(document.getElementById("co2").value);
+      const pm25 = Number(document.getElementById("pm25").value);
+
+      let status = "Safe ✅";
+      let color = "green";
+
+      if (co2 > 1000 || pm25 > 60) {
+        status = "Unsafe ❌";
+        color = "red";
+      } else if (co2 > 600 || pm25 > 35) {
+        status = "Moderate ⚠️";
+        color = "orange";
+      }
+
+      const resultDiv = document.getElementById("result");
+      resultDiv.innerText = "Air Quality Status: " + status;
+      resultDiv.style.color = color;
+    }
+  </script>
+
+</body>
+</html>
